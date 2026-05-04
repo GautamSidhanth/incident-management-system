@@ -6,16 +6,16 @@ A mission-critical Incident Management System designed to monitor a distributed 
 
 ```mermaid
 graph TD
-    Client[Signal Sources/Producers] -->|HTTP POST| IngestionAPI[Ingestion API (Go/Chi)]
-    IngestionAPI -->|Buffered Channel| WorkerPool[Go Worker Pool]
+    Client["Signal Sources/Producers"] -->|HTTP POST| IngestionAPI["Ingestion API (Go/Chi)"]
+    IngestionAPI -->|Buffered Channel| WorkerPool["Go Worker Pool"]
     
-    WorkerPool -->|Rate Limit / Debounce| Redis[(Redis Cache)]
-    WorkerPool -->|Raw Signals| MongoDB[(MongoDB Data Lake)]
-    WorkerPool -->|Work Items| Postgres[(PostgreSQL Source of Truth)]
+    WorkerPool -->|Rate Limit / Debounce| Redis[("Redis Cache")]
+    WorkerPool -->|Raw Signals| MongoDB[("MongoDB Data Lake")]
+    WorkerPool -->|Work Items| Postgres[("PostgreSQL Source of Truth")]
     
-    WorkerPool -->|Strategy Pattern| Alerting[Alerting Module]
+    WorkerPool -->|Strategy Pattern| Alerting["Alerting Module"]
     
-    UI[React Frontend] -->|HTTP GET/POST| IngestionAPI
+    UI["React Frontend"] -->|HTTP GET/POST| IngestionAPI
     IngestionAPI -->|State Pattern| Postgres
 ```
 
